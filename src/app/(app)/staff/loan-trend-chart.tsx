@@ -25,9 +25,43 @@ function yAxis(maxCount: number) {
   return { yMax, ticks };
 }
 
-function topRoundedBar(x: number, y: number, w: number, h: number, radius = 7) {
-  const r = Math.min(radius, w / 2, h);
-  return `M ${x} ${y + h} V ${y + r} Q ${x} ${y} ${x + r} ${y} H ${x + w - r} Q ${x + w} ${y} ${x + w} ${y + r} V ${y + h} Z`;
+type Point = { x: number; y: number };
+
+/** เส้นโค้ง monotone cubic ผ่านทุกจุดโดยไม่แกว่งหรือทะลุต่ำกว่าศูนย์ */
+function smoothLinePath(pts: Point[]): string {
+  const n = pts.length;
+  if (n === 0) return "";
+  if (n === 1) return `M ${pts[0].x} ${pts[0].y}`;
+
+  const dx: number[] = [];
+  const slope: number[] = [];
+  for (let i = 0; i < n - 1; i++) {
+    dx[i] = pts[i + 1].x - pts[i].x;
+    slope[i] = (pts[i + 1].y - pts[i].y) / dx[i];
+  }
+  const tangent = new Array<number>(n).fill(0);
+  tangent[0] = slope[0];
+  tangent[n - 1] = slope[n - 2];
+  for (let i = 1; i < n - 1; i++) {
+    if (slope[i - 1] * slope[i] <= 0) {
+      tangent[i] = 0;
+    } else {
+      const w1 = 2 * dx[i] + dx[i - 1];
+      const w2 = dx[i] + 2 * dx[i - 1];
+      tangent[i] = (w1 + w2) / (w1 / slope[i - 1] + w2 / slope[i]);
+    }
+  }
+
+  let d = `M ${pts[0].x} ${pts[0].y}`;
+  for (let i = 0; i < n - 1; i++) {
+    const h = dx[i];
+    const cp1x = pts[i].x + h / 3;
+    const cp1y = pts[i].y + (tangent[i] * h) / 3;
+    const cp2x = pts[i + 1].x - h / 3;
+    const cp2y = pts[i + 1].y - (tangent[i + 1] * h) / 3;
+    d += ` C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${pts[i + 1].x} ${pts[i + 1].y}`;
+  }
+  return d;
 }
 
 export function LoanTrendChart({ data }: { data: MonthlyLoanCount[] }) {
@@ -37,7 +71,16 @@ export function LoanTrendChart({ data }: { data: MonthlyLoanCount[] }) {
   const total = data.reduce((sum, d) => sum + d.count, 0);
   const maxCount = Math.max(0, ...data.map((d) => d.count));
   const { yMax, ticks } = yAxis(maxCount);
-  const barW = Math.min(44, band * 0.5);
+
+  const points: Point[] = data.map((d, i) => ({
+    x: PAD.left + band * (i + 0.5),
+    y: BASE_Y - (d.count / yMax) * PLOT_H,
+  }));
+  const linePath = smoothLinePath(points);
+  const areaPath =
+    linePath && points.length > 0
+      ? `${linePath} L ${points[points.length - 1].x} ${BASE_Y} L ${points[0].x} ${BASE_Y} Z`
+      : "";
 
   const last = data[data.length - 1]?.count ?? 0;
   const prev = data[data.length - 2]?.count ?? 0;
@@ -104,12 +147,16 @@ export function LoanTrendChart({ data }: { data: MonthlyLoanCount[] }) {
             viewBox={`0 0 ${W} ${H}`}
             className="h-auto w-full select-none"
             role="group"
-            aria-label={`กราฟแท่งจำนวนคำขอยืมย้อนหลัง ${n} เดือน รวม ${total} รายการ`}
+            aria-label={`กราฟเส้นจำนวนคำขอยืมย้อนหลัง ${n} เดือน รวม ${total} รายการ`}
           >
             <defs>
-              <linearGradient id="loan-bar-gradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="var(--brand-blue)" stopOpacity="1" />
-                <stop offset="100%" stopColor="var(--logo-cyan)" stopOpacity="0.85" />
+              <linearGradient id="loan-line-gradient" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="var(--brand-blue)" />
+                <stop offset="100%" stopColor="var(--logo-cyan)" />
+              </linearGradient>
+              <linearGradient id="loan-area-gradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="var(--brand-blue)" stopOpacity="0.26" />
+                <stop offset="100%" stopColor="var(--brand-blue)" stopOpacity="0.02" />
               </linearGradient>
             </defs>
 
@@ -164,13 +211,28 @@ export function LoanTrendChart({ data }: { data: MonthlyLoanCount[] }) {
               </text>
             )}
 
-            {/* แท่งกราฟ แต่ละคอลัมน์โฟกัส/ชี้ได้ */}
+            {/* พื้นที่ใต้เส้นและเส้นกราฟ */}
+            {total > 0 && (
+              <g className="pointer-events-none">
+                {areaPath && <path d={areaPath} fill="url(#loan-area-gradient)" />}
+                {linePath && (
+                  <path
+                    d={linePath}
+                    fill="none"
+                    stroke="url(#loan-line-gradient)"
+                    strokeWidth={3}
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                )}
+              </g>
+            )}
+
+            {/* จุดข้อมูล แต่ละเดือนโฟกัส/ชี้ได้ */}
             {data.map((d, i) => {
-              const cx = PAD.left + band * (i + 0.5);
-              const x = cx - barW / 2;
-              const h = (d.count / yMax) * PLOT_H;
-              const y = BASE_Y - h;
-              const dimmed = active !== null && active !== i;
+              const pt = points[i];
+              const isActive = active === i;
+              const dimmed = active !== null && !isActive;
               return (
                 <g
                   key={d.key}
@@ -190,33 +252,53 @@ export function LoanTrendChart({ data }: { data: MonthlyLoanCount[] }) {
                     height={PLOT_H}
                     fill="transparent"
                   />
-                  {d.count > 0 && (
-                    <>
-                      <path
-                        d={topRoundedBar(x, y, barW, h)}
-                        fill="url(#loan-bar-gradient)"
-                        className={cn("transition-opacity", dimmed ? "opacity-45" : "opacity-100")}
+                  {isActive && (
+                    <line
+                      x1={pt.x}
+                      x2={pt.x}
+                      y1={PAD.top}
+                      y2={BASE_Y}
+                      stroke="var(--brand-blue)"
+                      strokeOpacity={0.35}
+                      strokeDasharray="4 4"
+                      className="pointer-events-none"
+                    />
+                  )}
+                  {total > 0 && (
+                    <g className={cn("pointer-events-none transition-opacity", dimmed ? "opacity-45" : "opacity-100")}>
+                      {isActive && (
+                        <circle cx={pt.x} cy={pt.y} r={10} fill="var(--brand-blue)" fillOpacity={0.14} />
+                      )}
+                      <circle
+                        cx={pt.x}
+                        cy={pt.y}
+                        r={isActive ? 5.5 : 4}
+                        fill="var(--card)"
+                        stroke="var(--brand-blue)"
+                        strokeWidth={3}
                       />
-                      <text
-                        x={cx}
-                        y={y - 8}
-                        textAnchor="middle"
-                        className={cn(
-                          "fill-foreground text-[11px] font-semibold tabular-nums transition-opacity",
-                          dimmed ? "opacity-45" : "opacity-100",
-                        )}
-                      >
-                        {d.count.toLocaleString("th-TH")}
-                      </text>
-                    </>
+                    </g>
+                  )}
+                  {total > 0 && d.count > 0 && (
+                    <text
+                      x={pt.x}
+                      y={pt.y - 10}
+                      textAnchor="middle"
+                      className={cn(
+                        "pointer-events-none fill-foreground text-[11px] font-semibold tabular-nums transition-opacity",
+                        dimmed ? "opacity-55" : "opacity-100",
+                      )}
+                    >
+                      {d.count.toLocaleString("th-TH")}
+                    </text>
                   )}
                   <text
-                    x={cx}
+                    x={pt.x}
                     y={H - 12}
                     textAnchor="middle"
                     className={cn(
-                      "text-[11px] transition-colors",
-                      active === i || (active === null && i === n - 1)
+                      "pointer-events-none text-[11px] transition-colors",
+                      isActive || (active === null && i === n - 1)
                         ? "fill-foreground font-medium"
                         : "fill-muted-foreground",
                     )}
