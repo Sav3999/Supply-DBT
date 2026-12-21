@@ -181,6 +181,8 @@
   }
   html {
     @apply font-sans;
+    /* Keep the centered layout from jumping sideways when a page gains or loses a scrollbar. */
+    scrollbar-gutter: stable;
   }
   h1,
   h2,
