@@ -193,3 +193,91 @@
     font-variant-numeric: tabular-nums;
   }
 }
+
+/* ---------- dashboard chart motion (skipped when reduced motion is requested) ---------- */
+@keyframes chart-line-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes chart-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes chart-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes chart-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes chart-ring-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) rotate(-18deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.chart-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: chart-line-draw 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.chart-area {
+  opacity: 0;
+  animation: chart-fade-in 0.8s ease-out 0.25s forwards;
+}
+.chart-point {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chart-pop-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+.chart-rise {
+  opacity: 0;
+  animation: chart-rise-in 0.5s ease-out forwards;
+}
+.chart-ring {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: chart-ring-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart-line,
+  .chart-area,
+  .chart-point,
+  .chart-rise,
+  .chart-ring {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+}

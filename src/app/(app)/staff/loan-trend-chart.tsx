@@ -6,9 +6,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { cn } from "@/lib/utils";
 import type { MonthlyLoanCount } from "@/server/reports";
 
-const W = 640;
-const H = 250;
-const PAD = { top: 34, right: 12, bottom: 34, left: 40 };
+const W = 520;
+const H = 230;
+const PAD = { top: 30, right: 10, bottom: 32, left: 34 };
 const PLOT_W = W - PAD.left - PAD.right;
 const PLOT_H = H - PAD.top - PAD.bottom;
 const BASE_Y = PAD.top + PLOT_H;
@@ -192,7 +192,7 @@ export function LoanTrendChart({ data }: { data: MonthlyLoanCount[] }) {
                     x={PAD.left - 8}
                     y={y + 3.5}
                     textAnchor="end"
-                    className="fill-muted-foreground text-[10px] tabular-nums"
+                    className="fill-muted-foreground text-[14px] tabular-nums sm:text-[10px]"
                   >
                     {tick.toLocaleString("th-TH")}
                   </text>
@@ -205,7 +205,7 @@ export function LoanTrendChart({ data }: { data: MonthlyLoanCount[] }) {
                 x={PAD.left + PLOT_W / 2}
                 y={PAD.top + PLOT_H / 2}
                 textAnchor="middle"
-                className="fill-muted-foreground text-xs"
+                className="fill-muted-foreground text-[14px] sm:text-xs"
               >
                 ยังไม่มีคำขอยืมในช่วงนี้
               </text>
@@ -214,15 +214,17 @@ export function LoanTrendChart({ data }: { data: MonthlyLoanCount[] }) {
             {/* พื้นที่ใต้เส้นและเส้นกราฟ */}
             {total > 0 && (
               <g className="pointer-events-none">
-                {areaPath && <path d={areaPath} fill="url(#loan-area-gradient)" />}
+                {areaPath && <path d={areaPath} fill="url(#loan-area-gradient)" className="chart-area" />}
                 {linePath && (
                   <path
                     d={linePath}
+                    pathLength={1}
                     fill="none"
                     stroke="url(#loan-line-gradient)"
                     strokeWidth={3}
                     strokeLinecap="round"
                     strokeLinejoin="round"
+                    className="chart-line"
                   />
                 )}
               </g>
@@ -266,17 +268,19 @@ export function LoanTrendChart({ data }: { data: MonthlyLoanCount[] }) {
                   )}
                   {total > 0 && (
                     <g className={cn("pointer-events-none transition-opacity", dimmed ? "opacity-45" : "opacity-100")}>
-                      {isActive && (
-                        <circle cx={pt.x} cy={pt.y} r={10} fill="var(--brand-blue)" fillOpacity={0.14} />
-                      )}
-                      <circle
-                        cx={pt.x}
-                        cy={pt.y}
-                        r={isActive ? 5.5 : 4}
-                        fill="var(--card)"
-                        stroke="var(--brand-blue)"
-                        strokeWidth={3}
-                      />
+                      <g className="chart-point" style={{ animationDelay: `${0.35 + i * 0.07}s` }}>
+                        {isActive && (
+                          <circle cx={pt.x} cy={pt.y} r={10} fill="var(--brand-blue)" fillOpacity={0.14} />
+                        )}
+                        <circle
+                          cx={pt.x}
+                          cy={pt.y}
+                          r={isActive ? 5.5 : 4}
+                          fill="var(--card)"
+                          stroke="var(--brand-blue)"
+                          strokeWidth={3}
+                        />
+                      </g>
                     </g>
                   )}
                   {total > 0 && d.count > 0 && (
@@ -285,7 +289,7 @@ export function LoanTrendChart({ data }: { data: MonthlyLoanCount[] }) {
                       y={pt.y - 10}
                       textAnchor="middle"
                       className={cn(
-                        "pointer-events-none fill-foreground text-[11px] font-semibold tabular-nums transition-opacity",
+                        "pointer-events-none fill-foreground text-[14px] font-semibold tabular-nums transition-opacity sm:text-[11px]",
                         dimmed ? "opacity-55" : "opacity-100",
                       )}
                     >
@@ -297,7 +301,7 @@ export function LoanTrendChart({ data }: { data: MonthlyLoanCount[] }) {
                     y={H - 12}
                     textAnchor="middle"
                     className={cn(
-                      "pointer-events-none text-[11px] transition-colors",
+                      "pointer-events-none text-[14px] transition-colors sm:text-[11px]",
                       isActive || (active === null && i === n - 1)
                         ? "fill-foreground font-medium"
                         : "fill-muted-foreground",
