@@ -16,6 +16,36 @@ export async function dashboardCounts(today: Date) {
   return { pending, toHandOverToday, dueToday, overdue };
 }
 
+export type MonthlyLoanCount = { key: string; shortLabel: string; fullLabel: string; count: number };
+
+/** จำนวนคำขอยืมที่สร้างในแต่ละเดือนย้อนหลัง (รวมเดือนปัจจุบัน) ตามเวลาไทย */
+export async function monthlyLoanCounts(today: Date, months = 6): Promise<MonthlyLoanCount[]> {
+  const first = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth() - (months - 1), 1));
+  // ต้นเดือนตามเวลาไทย = 00:00 UTC ของวันที่ 1 ลบ 7 ชั่วโมง (Asia/Bangkok = UTC+7 คงที่)
+  const startUtc = new Date(first.getTime() - 7 * 3_600_000);
+  const rows = await prisma.loan.findMany({
+    where: { createdAt: { gte: startUtc } },
+    select: { createdAt: true },
+  });
+  const shortFmt = new Intl.DateTimeFormat("th-TH", { month: "short", timeZone: "UTC" });
+  const fullFmt = new Intl.DateTimeFormat("th-TH", { month: "long", year: "numeric", timeZone: "UTC" });
+  const buckets: MonthlyLoanCount[] = [];
+  const index = new Map<string, number>();
+  for (let i = 0; i < months; i++) {
+    const d = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + i, 1));
+    const key = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+    index.set(key, buckets.length);
+    buckets.push({ key, shortLabel: shortFmt.format(d), fullLabel: fullFmt.format(d), count: 0 });
+  }
+  for (const r of rows) {
+    const bkk = todayBangkok(r.createdAt);
+    const key = `${bkk.getUTCFullYear()}-${String(bkk.getUTCMonth() + 1).padStart(2, "0")}`;
+    const i = index.get(key);
+    if (i !== undefined) buckets[i].count++;
+  }
+  return buckets;
+}
+
 // ---------- history ----------
 
 export type HistoryFilter = { borrowerQ?: string; itemId?: number; from?: Date; to?: Date; status?: LoanStatus };

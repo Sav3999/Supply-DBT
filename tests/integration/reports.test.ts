@@ -1,7 +1,7 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import { prisma } from "@/lib/db";
 import { addDays, todayBangkok } from "@/lib/dates";
-import { dashboardCounts, listAudit, searchHistory, historyToCsv } from "@/server/reports";
+import { dashboardCounts, listAudit, monthlyLoanCounts, searchHistory, historyToCsv } from "@/server/reports";
 import { logAudit } from "@/server/audit";
 import { makeItem, makeLoan, makeUser, mockSession, resetDb } from "./helpers";
 
@@ -26,6 +26,38 @@ test("dashboardCounts", async () => {
   await mk("BORROWED", -5, 3); // neither
   await mk("RETURNED", -5, -1); // ignored
   expect(await dashboardCounts(today)).toEqual({ pending: 2, toHandOverToday: 2, dueToday: 1, overdue: 1 });
+});
+
+test("monthlyLoanCounts groups by Bangkok month for the last 6 months", async () => {
+  const u = await makeUser();
+  const item = await makeItem({ kind: "QUANTITY", totalQuantity: 50 });
+  const mk = async (createdAt: string) => {
+    const loan = await makeLoan({
+      borrowerId: u.id,
+      status: "PENDING",
+      startDate: today,
+      dueDate: addDays(today, 2),
+      items: [{ itemId: item.id, quantity: 1 }],
+    });
+    await prisma.loan.update({ where: { id: loan.id }, data: { createdAt: new Date(createdAt) } });
+  };
+  const fixedToday = new Date("2026-12-21T00:00:00.000Z");
+  await mk("2026-12-01T00:00:00.000Z"); // Dec (Bangkok)
+  await mk("2026-11-30T18:00:00.000Z"); // still Dec in Bangkok (01:00)
+  await mk("2026-11-30T16:00:00.000Z"); // Nov in Bangkok (23:00)
+  await mk("2026-06-15T12:00:00.000Z"); // outside 6-month window
+
+  const buckets = await monthlyLoanCounts(fixedToday);
+  expect(buckets.map((b) => b.key)).toEqual([
+    "2026-07",
+    "2026-08",
+    "2026-09",
+    "2026-10",
+    "2026-11",
+    "2026-12",
+  ]);
+  expect(buckets.map((b) => b.count)).toEqual([0, 0, 0, 0, 1, 2]);
+  expect(buckets.every((b) => b.shortLabel.length > 0 && b.fullLabel.length > 0)).toBe(true);
 });
 
 test("searchHistory filters by borrower and date range, builds items string", async () => {
