@@ -46,6 +46,23 @@ export async function monthlyLoanCounts(today: Date, months = 6): Promise<Monthl
   return buckets;
 }
 
+export type LoanStatusCounts = Record<LoanStatus, number>;
+
+/** จำนวนคำขอยืมทั้งหมดในแต่ละสถานะ (สำหรับกราฟสัดส่วนในแดชบอร์ด) */
+export async function loanStatusCounts(): Promise<LoanStatusCounts> {
+  const rows = await prisma.loan.groupBy({ by: ["status"], _count: { _all: true } });
+  const counts: LoanStatusCounts = {
+    PENDING: 0,
+    APPROVED: 0,
+    BORROWED: 0,
+    RETURNED: 0,
+    REJECTED: 0,
+    CANCELLED: 0,
+  };
+  for (const row of rows) counts[row.status] = row._count._all;
+  return counts;
+}
+
 // ---------- history ----------
 
 export type HistoryFilter = { borrowerQ?: string; itemId?: number; from?: Date; to?: Date; status?: LoanStatus };

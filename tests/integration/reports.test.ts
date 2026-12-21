@@ -1,7 +1,14 @@
 import { beforeEach, expect, test, vi } from "vitest";
 import { prisma } from "@/lib/db";
 import { addDays, todayBangkok } from "@/lib/dates";
-import { dashboardCounts, listAudit, monthlyLoanCounts, searchHistory, historyToCsv } from "@/server/reports";
+import {
+  dashboardCounts,
+  listAudit,
+  loanStatusCounts,
+  monthlyLoanCounts,
+  searchHistory,
+  historyToCsv,
+} from "@/server/reports";
 import { logAudit } from "@/server/audit";
 import { makeItem, makeLoan, makeUser, mockSession, resetDb } from "./helpers";
 
@@ -58,6 +65,32 @@ test("monthlyLoanCounts groups by Bangkok month for the last 6 months", async ()
   ]);
   expect(buckets.map((b) => b.count)).toEqual([0, 0, 0, 0, 1, 2]);
   expect(buckets.every((b) => b.shortLabel.length > 0 && b.fullLabel.length > 0)).toBe(true);
+});
+
+test("loanStatusCounts returns every status including zeros", async () => {
+  const u = await makeUser();
+  const item = await makeItem({ kind: "QUANTITY", totalQuantity: 50 });
+  const mk = (status: "PENDING" | "APPROVED" | "BORROWED" | "RETURNED" | "REJECTED" | "CANCELLED") =>
+    makeLoan({
+      borrowerId: u.id,
+      status,
+      startDate: today,
+      dueDate: addDays(today, 2),
+      items: [{ itemId: item.id, quantity: 1 }],
+    });
+  await mk("PENDING");
+  await mk("BORROWED");
+  await mk("BORROWED");
+  await mk("RETURNED");
+
+  expect(await loanStatusCounts()).toEqual({
+    PENDING: 1,
+    APPROVED: 0,
+    BORROWED: 2,
+    RETURNED: 1,
+    REJECTED: 0,
+    CANCELLED: 0,
+  });
 });
 
 test("searchHistory filters by borrower and date range, builds items string", async () => {

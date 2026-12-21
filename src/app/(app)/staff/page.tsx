@@ -3,15 +3,20 @@ import { Card, CardContent } from "@/components/ui/card";
 import { todayBangkok } from "@/lib/dates";
 import { cn } from "@/lib/utils";
 import { requirePageRole } from "@/server/auth/session";
-import { dashboardCounts, monthlyLoanCounts } from "@/server/reports";
-import { LoanTrendChart } from "./loan-chart";
+import { dashboardCounts, loanStatusCounts, monthlyLoanCounts } from "@/server/reports";
+import { LoanStatusChart } from "./loan-status-chart";
+import { LoanTrendChart } from "./loan-trend-chart";
 
 export const dynamic = "force-dynamic";
 
 export default async function StaffDashboardPage() {
   await requirePageRole("STAFF");
   const today = todayBangkok();
-  const [c, monthlyLoans] = await Promise.all([dashboardCounts(today), monthlyLoanCounts(today)]);
+  const [c, monthlyLoans, statusCounts] = await Promise.all([
+    dashboardCounts(today),
+    monthlyLoanCounts(today),
+    loanStatusCounts(),
+  ]);
   const cards = [
     { label: "รออนุมัติ", n: c.pending, href: "/staff/loans?status=PENDING" },
     { label: "รอส่งมอบวันนี้", n: c.toHandOverToday, href: "/staff/loans?status=APPROVED" },
@@ -40,7 +45,12 @@ export default async function StaffDashboardPage() {
           </Link>
         ))}
       </div>
-      <LoanTrendChart data={monthlyLoans} />
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+        <div className="lg:col-span-2">
+          <LoanTrendChart data={monthlyLoans} />
+        </div>
+        <LoanStatusChart data={statusCounts} />
+      </div>
     </div>
   );
 }
