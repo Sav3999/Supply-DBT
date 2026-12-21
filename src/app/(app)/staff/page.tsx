@@ -62,7 +62,7 @@ export default async function StaffDashboardPage() {
               <Card className="group h-full transition-all duration-200 hover:border-primary/40 hover:bg-brand-surface motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-sm">
                 <CardContent className="flex flex-row items-start justify-between gap-3 py-4">
                   <div className="space-y-2">
-                    <p className="text-sm text-muted-foreground">{x.label}</p>
+                    <p className="min-h-10 text-sm text-muted-foreground sm:min-h-0">{x.label}</p>
                     <p
                       className={cn(
                         "font-heading text-4xl leading-none font-semibold tabular-nums",
