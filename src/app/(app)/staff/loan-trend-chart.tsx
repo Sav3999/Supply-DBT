@@ -102,19 +102,21 @@ export function LoanTrendChart({ data }: { data: MonthlyLoanCount[] }) {
 
   return (
     <Card className="h-full overflow-hidden">
-      <CardHeader className="flex-row flex-wrap items-start justify-between gap-3">
+      <CardHeader className="gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-1">
           <CardTitle>คำขอยืมย้อนหลัง {n} เดือน</CardTitle>
           <CardDescription>จำนวนคำขอยืมที่ส่งเข้ามาในแต่ละเดือน (ตามเวลาไทย)</CardDescription>
         </div>
-        <div className="text-right">
-          <p className="font-heading text-3xl leading-none font-semibold tabular-nums">
-            {total.toLocaleString("th-TH")}
-          </p>
-          <p className="mt-1 text-xs text-muted-foreground">คำขอยืมทั้งหมด</p>
+        <div className="flex items-center gap-3 sm:flex-col sm:items-end sm:gap-0">
+          <div className="text-left sm:text-right">
+            <p className="font-heading text-3xl leading-none font-semibold tabular-nums">
+              {total.toLocaleString("th-TH")}
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground">คำขอยืมทั้งหมด</p>
+          </div>
           <span
             className={cn(
-              "mt-2 inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium",
+              "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium sm:mt-2",
               deltaClass,
             )}
           >
@@ -246,6 +248,7 @@ export function LoanTrendChart({ data }: { data: MonthlyLoanCount[] }) {
                   onMouseLeave={() => setActive((cur) => (cur === i ? null : cur))}
                   onFocus={() => setActive(i)}
                   onBlur={() => setActive((cur) => (cur === i ? null : cur))}
+                  onClick={() => setActive(i)}
                 >
                   <rect
                     x={PAD.left + band * i}
