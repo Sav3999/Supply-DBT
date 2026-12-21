@@ -24,7 +24,7 @@ export default async function ItemDetailPage({ params }: { params: Promise<{ id:
       <h1 className="text-xl font-semibold">{item.name}</h1>
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <Badge variant="outline">{item.category.name}</Badge>
-        <Badge variant={avail > 0 ? "default" : "secondary"}>ว่างวันนี้ {avail}</Badge>
+        <Badge variant={avail > 0 ? "default" : "secondary"}>พร้อมใช้งาน {avail}</Badge>
         <span className="text-muted-foreground">ยืมได้ไม่เกิน {item.maxLoanDays} วัน</span>
       </div>
       {item.description && <p className="whitespace-pre-wrap text-sm">{item.description}</p>}

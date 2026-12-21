@@ -61,7 +61,7 @@ export default async function ItemsPage({
                 <div className="space-y-1">
                   <p className="font-medium">{i.name}</p>
                   <p className="text-sm text-muted-foreground">{i.category.name}</p>
-                  <Badge variant={avail[idx] > 0 ? "default" : "secondary"}>ว่างวันนี้ {avail[idx]}</Badge>
+                  <Badge variant={avail[idx] > 0 ? "default" : "secondary"}>พร้อมใช้งาน {avail[idx]}</Badge>
                 </div>
               </Card>
             </Link>
