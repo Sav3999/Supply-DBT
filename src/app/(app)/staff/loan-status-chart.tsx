@@ -72,9 +72,7 @@ export function LoanStatusChart({ data }: { data: LoanStatusCounts }) {
                   onMouseEnter={() => setHovered(seg.status)}
                   onMouseLeave={() => setHovered((cur) => (cur === seg.status ? null : cur))}
                 >
-                  <title>
-                    {LOAN_STATUS_LABEL[seg.status]}: {seg.count.toLocaleString("th-TH")} รายการ
-                  </title>
+                  <title>{`${LOAN_STATUS_LABEL[seg.status]}: ${seg.count.toLocaleString("th-TH")} รายการ`}</title>
                 </circle>
               );
             })}
@@ -97,7 +95,7 @@ export function LoanStatusChart({ data }: { data: LoanStatusCounts }) {
           </text>
         </svg>
 
-        <ul className="w-full space-y-0.5">
+        <ul className="grid w-full grid-cols-2 gap-x-2 gap-y-0.5">
           {ORDER.map((status) => {
             const count = data[status];
             const pct = total > 0 ? Math.round((count / total) * 100) : 0;
@@ -108,7 +106,7 @@ export function LoanStatusChart({ data }: { data: LoanStatusCounts }) {
                 <button
                   type="button"
                   className={cn(
-                    "flex w-full items-center justify-between gap-3 rounded-lg px-2 py-1 text-left text-sm outline-none transition-[background-color,opacity] duration-200 focus-visible:ring-2 focus-visible:ring-ring",
+                    "flex w-full items-center justify-between gap-2 rounded-lg px-1.5 py-1 text-left text-sm outline-none transition-[background-color,opacity] duration-200 focus-visible:ring-2 focus-visible:ring-ring",
                     active ? "bg-muted" : "hover:bg-muted/60",
                     count === 0 && !active && "opacity-50",
                     dimmed && "opacity-55",
