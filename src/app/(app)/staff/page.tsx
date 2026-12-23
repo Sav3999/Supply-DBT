@@ -50,7 +50,7 @@ export default async function StaffDashboardPage() {
             x.warn && x.n > 0
               ? "bg-status-rejected-bg text-status-rejected"
               : x.n === 0
-                ? "bg-muted text-muted-foreground/60"
+                ? "bg-muted text-muted-foreground"
                 : "bg-brand-tint text-primary group-hover:bg-primary group-hover:text-primary-foreground";
           return (
             <Link
@@ -59,7 +59,7 @@ export default async function StaffDashboardPage() {
               className="chart-rise block h-full"
               style={{ animationDelay: `${idx * 60}ms` }}
             >
-              <Card className="group h-full transition-all duration-200 hover:border-primary/40 hover:bg-brand-surface motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-sm">
+              <Card className="group h-full transition-all duration-200 hover:bg-brand-surface hover:ring-primary/40 motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-sm">
                 <CardContent className="flex flex-row items-start justify-between gap-3 py-4">
                   <div className="space-y-2">
                     <p className="min-h-10 text-sm text-muted-foreground sm:min-h-0">{x.label}</p>
@@ -69,7 +69,7 @@ export default async function StaffDashboardPage() {
                         x.warn && x.n > 0
                           ? "text-status-overdue"
                           : x.n === 0
-                            ? "text-muted-foreground/60"
+                            ? "text-muted-foreground"
                             : "text-foreground",
                       )}
                     >

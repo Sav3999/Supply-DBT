@@ -1,5 +1,6 @@
 import { parseId } from "@/lib/id";
 import type { LoanStatus } from "@prisma/client";
+import { ChevronLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LoanStatusBadge } from "@/components/loan-status-badge";
@@ -44,12 +45,19 @@ export default async function MyLoanDetailPage({
 
   return (
     <div className="space-y-4">
+      <Link
+        href="/my-loans"
+        className="-ml-1 inline-flex min-h-8 items-center gap-1 rounded-md px-1 text-sm text-muted-foreground hover:text-foreground"
+      >
+        <ChevronLeft aria-hidden className="size-4" />
+        กลับไปคำขอของฉัน
+      </Link>
       {sent && isOwner && (
-        <div role="status" className="rounded-lg border border-green-600/30 bg-green-600/10 p-3 text-sm">
+        <div role="status" className="rounded-lg border border-status-returned/30 bg-status-returned-bg p-3 text-sm">
           <p className="font-medium">ส่งคำขอเรียบร้อยแล้ว</p>
           <p>
             รอเจ้าหน้าที่อนุมัติ ดูคำขอทั้งหมดได้ที่เมนู{" "}
-            <Link href="/my-loans" className="text-primary underline-offset-4 hover:underline">
+            <Link href="/my-loans" className="font-medium text-primary underline underline-offset-4 hover:text-brand-blue-strong">
               คำขอของฉัน
             </Link>{" "}
             เมื่อมีความคืบหน้าคุณจะได้แจ้งเตือนที่รูปกระดิ่งมุมขวาบน และ LINE (ถ้าผูกไว้ที่หน้าโปรไฟล์)

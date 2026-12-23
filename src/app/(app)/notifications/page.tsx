@@ -1,5 +1,8 @@
 import Link from "next/link";
+import { BellOff } from "lucide-react";
+import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { requirePageRole } from "@/server/auth/session";
 import { listNotifications } from "@/server/notifications";
 import { markAllReadAction } from "./actions";
@@ -23,24 +26,37 @@ export default async function NotificationsPage() {
         )}
       </div>
       {items.length === 0 ? (
-        <p className="text-sm text-muted-foreground">ยังไม่มีการแจ้งเตือน</p>
+        <EmptyState
+          icon={BellOff}
+          title="ยังไม่มีการแจ้งเตือน"
+          description="เมื่อคำขอของคุณมีความคืบหน้า หรือมีของใกล้ครบกำหนดคืน ระบบจะแจ้งให้ทราบที่นี่"
+        />
       ) : (
         <ul className="space-y-2">
           {items.map((n) => {
             const body = (
               <>
-                <p className={n.readAt ? "text-sm" : "text-sm font-semibold"}>{n.message}</p>
+                <p className={n.readAt ? "text-sm" : "text-sm font-semibold"}>
+                  {!n.readAt && <span className="sr-only">ยังไม่อ่าน: </span>}
+                  {n.message}
+                </p>
                 <p className="text-xs text-muted-foreground">{fmt.format(n.createdAt)}</p>
               </>
             );
+            const itemClass = cn(
+              "flex items-start gap-3 rounded-lg border p-3 transition-colors",
+              !n.readAt && "border-primary/30 bg-brand-surface/60",
+              n.link && "hover:bg-muted",
+            );
             return (
-              <li key={n.id} className="rounded-lg border p-3">
+              <li key={n.id} className={itemClass}>
+                {!n.readAt && <span aria-hidden="true" className="mt-1.5 size-2 shrink-0 rounded-full bg-primary" />}
                 {n.link ? (
-                  <Link href={n.link} className="block">
+                  <Link href={n.link} className="block min-w-0 flex-1">
                     {body}
                   </Link>
                 ) : (
-                  body
+                  <div className="min-w-0 flex-1">{body}</div>
                 )}
               </li>
             );

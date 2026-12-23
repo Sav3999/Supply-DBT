@@ -15,7 +15,10 @@ export function PageHelpBanner() {
     >
       <p>
         {help.text}{" "}
-        <Link href="/help" className="whitespace-nowrap text-primary underline-offset-4 hover:underline">
+        <Link
+          href="/help"
+          className="font-medium whitespace-nowrap text-primary underline underline-offset-4 hover:text-brand-blue-strong"
+        >
           ดูวิธีใช้ทั้งหมด
         </Link>
       </p>

@@ -52,7 +52,7 @@ export function RoleSelect({
         disabled={pending}
         aria-label="บทบาท"
         onChange={(e) => e.currentTarget.form?.requestSubmit()}
-        className="h-8 rounded-lg border border-input bg-background px-2 text-sm"
+        className="h-9 rounded-lg border border-input bg-background px-2 text-sm"
       >
         {Object.entries(ROLE_LABEL).map(([v, l]) => (
           <option key={v} value={v}>

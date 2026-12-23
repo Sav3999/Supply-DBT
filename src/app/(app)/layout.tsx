@@ -38,7 +38,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
                   await signOut({ redirectTo: "/login" });
                 }}
               >
-                <Button type="submit" variant="outline" size="sm">
+                <Button type="submit" variant="outline">
                   ออกจากระบบ
                 </Button>
               </form>

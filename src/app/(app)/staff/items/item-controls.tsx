@@ -171,7 +171,7 @@ function NewItemImage() {
         <div className="flex flex-col items-start gap-1">
           <label
             htmlFor="new-item-image"
-            className="inline-flex h-8 cursor-pointer items-center rounded-lg border border-border bg-background px-3 text-sm font-medium hover:bg-muted"
+            className="inline-flex h-9 cursor-pointer items-center rounded-lg border border-border bg-background px-3 text-sm font-medium transition-colors hover:bg-muted"
           >
             {preview ? "เปลี่ยนรูป" : "เลือกรูป"}
           </label>
@@ -261,7 +261,7 @@ export function ImageForm({
         <label
           htmlFor={inputId}
           aria-disabled={busy}
-          className="inline-flex h-8 cursor-pointer items-center rounded-lg border border-border bg-background px-3 text-sm font-medium hover:bg-muted aria-disabled:pointer-events-none aria-disabled:opacity-50"
+          className="inline-flex h-9 cursor-pointer items-center rounded-lg border border-border bg-background px-3 text-sm font-medium transition-colors hover:bg-muted aria-disabled:pointer-events-none aria-disabled:opacity-50"
         >
           {busy ? "กำลังอัปโหลด..." : hasImage ? "เปลี่ยนรูป" : "เลือกรูป"}
         </label>
@@ -303,7 +303,7 @@ export function AddAssetForm({ action, id }: { action: Action; id: number }) {
       <input type="hidden" name="id" value={id} />
       <div className="flex gap-2">
         <Input name="assetTag" required placeholder="เลขครุภัณฑ์" aria-label="เลขครุภัณฑ์" />
-        <Button type="submit" disabled={pending}>
+        <Button type="submit" disabled={pending} className="h-10">
           เพิ่ม
         </Button>
       </div>
@@ -335,7 +335,7 @@ export function AssetStatusSelect({
         disabled={pending}
         aria-label="สถานะ"
         onChange={(e) => e.currentTarget.form?.requestSubmit()}
-        className="h-8 rounded-lg border border-input bg-background px-2 text-sm"
+        className="h-9 rounded-lg border border-input bg-background px-2 text-sm"
       >
         {(["AVAILABLE", "REPAIR", "LOST", "RETIRED"] as const).map((s) => (
           <option key={s} value={s}>

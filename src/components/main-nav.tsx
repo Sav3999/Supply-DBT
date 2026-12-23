@@ -63,7 +63,7 @@ export function MainNav({ items }: { items: NavItem[] }) {
             href={i.href}
             aria-current={current ? "page" : undefined}
             className={cn(
-              "rounded-md px-3 py-1.5 text-sm whitespace-nowrap transition-colors duration-200",
+              "rounded-md px-3 py-2 text-sm whitespace-nowrap transition-colors duration-200",
               current ? "font-medium text-primary" : "text-foreground/80 hover:bg-muted hover:text-foreground",
             )}
           >

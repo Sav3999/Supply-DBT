@@ -23,7 +23,7 @@ export function CartLink({ className }: { className?: string }) {
       href="/cart"
       aria-label={count > 0 ? `ตะกร้า (${count} รายการ)` : "ตะกร้า"}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm hover:bg-muted",
+        "inline-flex h-9 items-center gap-1.5 rounded-lg border px-3 text-sm transition-colors hover:bg-muted",
         count > 0 && "border-primary/40 text-primary",
         className,
       )}

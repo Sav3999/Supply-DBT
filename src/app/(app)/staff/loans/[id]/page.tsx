@@ -39,7 +39,10 @@ export default async function StaffLoanDetailPage({ params }: { params: Promise<
 
   return (
     <div className="space-y-4">
-      <Link href="/staff/loans" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+      <Link
+        href="/staff/loans"
+        className="-ml-1 inline-flex min-h-8 items-center gap-1 rounded-md px-1 text-sm text-muted-foreground hover:text-foreground"
+      >
         <ChevronLeft aria-hidden className="size-4" />
         กลับไปรายการคำขอ
       </Link>
@@ -68,7 +71,7 @@ export default async function StaffLoanDetailPage({ params }: { params: Promise<
         <dd className="whitespace-pre-wrap">{loan.purpose}</dd>
         {loan.approver && (
           <>
-            <dt className="text-muted-foreground">{loan.status === "REJECTED" ? "ผู้ปฏิเสธ" : "ผู้อนุมัติ"}</dt>
+            <dt className="text-muted-foreground">ผู้พิจารณา</dt>
             <dd>{loan.approver.name}</dd>
           </>
         )}

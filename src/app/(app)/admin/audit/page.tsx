@@ -1,3 +1,5 @@
+import { History } from "lucide-react";
+import { EmptyState } from "@/components/empty-state";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { AUDIT_ACTION_LABEL, auditActionLabel, auditEntityLabel } from "@/lib/labels";
@@ -40,9 +42,13 @@ export default async function AdminAuditPage({ searchParams }: { searchParams: P
         </Button>
       </form>
       {rows.length === 0 ? (
-        <p className="text-sm text-muted-foreground">ไม่มีรายการ</p>
+        <EmptyState
+          icon={History}
+          title="ไม่พบบันทึกการใช้งาน"
+          description="ลองเลือกการกระทำอื่น หรือดูทั้งหมด"
+        />
       ) : (
-        <Table>
+        <Table className="min-w-[620px]">
           <TableHeader>
             <TableRow>
               <TableHead>เวลา</TableHead>

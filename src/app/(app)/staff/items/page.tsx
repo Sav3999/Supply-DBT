@@ -1,7 +1,9 @@
 import { parseId } from "@/lib/id";
 import Link from "next/link";
+import { PackageSearch } from "lucide-react";
+import { EmptyState } from "@/components/empty-state";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { requirePageRole } from "@/server/auth/session";
@@ -26,7 +28,7 @@ export default async function StaffItemsPage({
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
         <h1 className="text-xl font-semibold">จัดการของ</h1>
-        <Link href="/staff/items?new=1" className="rounded-lg bg-primary px-3 py-1.5 text-sm text-primary-foreground">
+        <Link href="/staff/items?new=1" className={buttonVariants()}>
           เพิ่มของ
         </Link>
       </div>
@@ -39,7 +41,7 @@ export default async function StaffItemsPage({
       )}
 
       <form className="flex flex-wrap gap-2">
-        <Input name="q" defaultValue={q ?? ""} placeholder="ค้นหาชื่อของ" className="flex-1" />
+        <Input name="q" defaultValue={q ?? ""} placeholder="ค้นหาชื่อของ" aria-label="ค้นหาชื่อของ" className="min-w-32 flex-1" />
         <select
           name="categoryId"
           defaultValue={categoryId ?? ""}
@@ -53,14 +55,33 @@ export default async function StaffItemsPage({
             </option>
           ))}
         </select>
-        <Button type="submit">ค้นหา</Button>
+        <Button type="submit" className="h-10">
+          ค้นหา
+        </Button>
       </form>
 
       {items.length === 0 ? (
-        <p className="text-sm text-muted-foreground">ไม่พบของ</p>
+        q || categoryId ? (
+          <EmptyState
+            icon={PackageSearch}
+            title="ไม่พบของที่ค้นหา"
+            description="ลองใช้คำค้นอื่น หรือล้างตัวกรองเพื่อดูรายการของทั้งหมด"
+            action={
+              <Link href="/staff/items" className={buttonVariants({ variant: "outline" })}>
+                ล้างตัวกรอง
+              </Link>
+            }
+          />
+        ) : (
+          <EmptyState
+            icon={PackageSearch}
+            title="ยังไม่มีรายการของ"
+            description="กด “เพิ่มของ” ด้านบนเพื่อเพิ่มรายการแรก"
+          />
+        )
       ) : (
         <div className="overflow-x-auto">
-          <Table>
+          <Table className="min-w-[680px]">
             <TableHeader>
               <TableRow>
                 <TableHead>ชื่อ</TableHead>
@@ -89,7 +110,7 @@ export default async function StaffItemsPage({
                     <Link
                       href={`/staff/items/${i.id}`}
                       aria-label={`แก้ไข ${i.name}`}
-                      className="inline-flex h-8 items-center rounded-lg border border-input px-3 text-sm hover:bg-muted"
+                      className={buttonVariants({ variant: "outline", size: "sm" })}
                     >
                       แก้ไข
                     </Link>

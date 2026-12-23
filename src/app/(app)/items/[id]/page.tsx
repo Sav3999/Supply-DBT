@@ -1,5 +1,7 @@
 import { parseId } from "@/lib/id";
 import { ItemImage } from "@/components/item-image";
+import { ChevronLeft } from "lucide-react";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/badge";
 import { prisma } from "@/lib/db";
@@ -20,6 +22,13 @@ export default async function ItemDetailPage({ params }: { params: Promise<{ id:
 
   return (
     <div className="space-y-4">
+      <Link
+        href="/items"
+        className="-ml-1 inline-flex min-h-8 items-center gap-1 rounded-md px-1 text-sm text-muted-foreground hover:text-foreground"
+      >
+        <ChevronLeft aria-hidden className="size-4" />
+        กลับไปรายการของ
+      </Link>
       {item.imagePath && <ItemImage src={item.imagePath} alt={item.name} className="max-w-md" />}
       <h1 className="text-xl font-semibold">{item.name}</h1>
       <div className="flex flex-wrap items-center gap-2 text-sm">

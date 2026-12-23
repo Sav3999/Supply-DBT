@@ -1,4 +1,7 @@
-import { Button } from "@/components/ui/button";
+import Link from "next/link";
+import { SearchX } from "lucide-react";
+import { EmptyState } from "@/components/empty-state";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -32,16 +35,13 @@ export default async function StaffHistoryPage({
   if (filter.to) qs.set("to", formatDateOnly(filter.to));
   if (filter.status) qs.set("status", filter.status);
   const csvHref = `/api/staff/history.csv${qs.size ? `?${qs}` : ""}`;
+  const hasFilter = qs.size > 0;
 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
         <h1 className="text-xl font-semibold">ประวัติการยืม</h1>
-        <a
-          href={csvHref}
-          download
-          className="inline-flex h-10 items-center rounded-md border px-4 text-sm font-medium hover:bg-muted"
-        >
+        <a href={csvHref} download className={buttonVariants({ variant: "outline", size: "lg" })}>
           ส่งออก CSV
         </a>
       </div>
@@ -88,9 +88,20 @@ export default async function StaffHistoryPage({
       </form>
 
       {rows.length === 0 ? (
-        <p className="text-sm text-muted-foreground">ไม่พบรายการ</p>
+        <EmptyState
+          icon={SearchX}
+          title="ไม่พบประวัติการยืม"
+          description={hasFilter ? "ลองปรับตัวกรองหรือล้างเงื่อนไขการค้นหาเพื่อดูประวัติทั้งหมด" : "เมื่อมีการยืม-คืน ระบบจะแสดงประวัติที่นี่"}
+          action={
+            hasFilter ? (
+              <Link href="/staff/history" className={buttonVariants({ variant: "outline" })}>
+                ล้างตัวกรอง
+              </Link>
+            ) : undefined
+          }
+        />
       ) : (
-        <Table>
+        <Table className="min-w-[760px]">
           <TableHeader>
             <TableRow>
               <TableHead>ผู้ยืม</TableHead>
