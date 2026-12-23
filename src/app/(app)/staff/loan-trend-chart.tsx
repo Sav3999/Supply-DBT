@@ -194,7 +194,7 @@ export function LoanTrendChart({ data }: { data: MonthlyLoanCount[] }) {
                     x={PAD.left - 8}
                     y={y + 3.5}
                     textAnchor="end"
-                    className="fill-muted-foreground text-[14px] tabular-nums sm:text-[10px]"
+                    className="fill-muted-foreground text-[14px] tabular-nums sm:text-xs"
                   >
                     {tick.toLocaleString("th-TH")}
                   </text>
@@ -243,7 +243,7 @@ export function LoanTrendChart({ data }: { data: MonthlyLoanCount[] }) {
                   tabIndex={0}
                   role="img"
                   aria-label={`${d.fullLabel}: ${d.count.toLocaleString("th-TH")} รายการ`}
-                  className="cursor-default outline-none"
+                  className="group cursor-default outline-none"
                   onMouseEnter={() => setActive(i)}
                   onMouseLeave={() => setActive((cur) => (cur === i ? null : cur))}
                   onFocus={() => setActive(i)}
@@ -256,6 +256,8 @@ export function LoanTrendChart({ data }: { data: MonthlyLoanCount[] }) {
                     width={band}
                     height={PLOT_H}
                     fill="transparent"
+                    strokeWidth={2}
+                    className="stroke-transparent group-focus-visible:stroke-ring"
                   />
                   {isActive && (
                     <line
@@ -292,7 +294,7 @@ export function LoanTrendChart({ data }: { data: MonthlyLoanCount[] }) {
                       y={pt.y - 10}
                       textAnchor="middle"
                       className={cn(
-                        "pointer-events-none fill-foreground text-[14px] font-semibold tabular-nums transition-opacity sm:text-[11px]",
+                        "pointer-events-none fill-foreground text-[14px] font-semibold tabular-nums transition-opacity sm:text-xs",
                         dimmed ? "opacity-55" : "opacity-100",
                       )}
                     >
@@ -304,7 +306,7 @@ export function LoanTrendChart({ data }: { data: MonthlyLoanCount[] }) {
                     y={H - 12}
                     textAnchor="middle"
                     className={cn(
-                      "pointer-events-none text-[14px] transition-colors sm:text-[11px]",
+                      "pointer-events-none text-[14px] transition-colors sm:text-xs",
                       isActive || (active === null && i === n - 1)
                         ? "fill-foreground font-medium"
                         : "fill-muted-foreground",

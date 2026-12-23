@@ -30,7 +30,7 @@ export function AddToCart({ itemId }: { itemId: number }) {
         </Button>
       </div>
       {inCart !== null && (
-        <p className="text-sm text-status-returned">
+        <p role="status" className="text-sm text-status-returned">
           เพิ่มลงตะกร้าแล้ว — ตอนนี้ในตะกร้ามีของนี้รวม {inCart} ชิ้น{" "}
           <Link href="/cart" className="text-primary underline underline-offset-4">
             ไปที่ตะกร้า

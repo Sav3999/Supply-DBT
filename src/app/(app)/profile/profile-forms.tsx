@@ -16,7 +16,9 @@ import {
 function Msg({ state, ok }: { state: ActionState; ok: string }) {
   if (!state) return null;
   return state.ok ? (
-    <p className="text-sm text-status-returned">{ok}</p>
+    <p role="status" className="text-sm text-status-returned">
+      {ok}
+    </p>
   ) : (
     <p role="alert" className="text-sm text-destructive">
       {state.error}
@@ -102,7 +104,11 @@ export function LineSection({
             ยกเลิกการผูก
           </Button>
         </form>
-        {error && <p className="text-sm text-destructive">{error}</p>}
+        {error && (
+          <p role="alert" className="text-sm text-destructive">
+            {error}
+          </p>
+        )}
       </div>
     );
   }
@@ -125,7 +131,11 @@ export function LineSection({
       >
         ผูก LINE
       </Button>
-      {error && <p className="text-sm text-destructive">{error}</p>}
+      {error && (
+        <p role="alert" className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
       {issued && (
         <div className="flex flex-col gap-2 rounded-lg border p-3">
           <p className="text-sm">เพิ่มเพื่อน LINE OA แล้วพิมพ์รหัสนี้ส่งในแชท</p>

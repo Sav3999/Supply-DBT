@@ -23,6 +23,12 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   return (
     <div className="min-h-dvh">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground"
+      >
+        ข้ามไปเนื้อหาหลัก
+      </a>
       <header className="border-b bg-background">
         <div className="mx-auto flex max-w-5xl flex-col gap-2 p-3">
           <div className="flex items-center justify-between gap-2">
@@ -47,7 +53,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <MainNav items={items} />
         </div>
       </header>
-      <main className="mx-auto max-w-5xl p-4">
+      <main id="main" tabIndex={-1} className="mx-auto max-w-5xl p-4 focus:outline-none">
         <PageHelpBanner />
         {children}
       </main>

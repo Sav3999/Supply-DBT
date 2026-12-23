@@ -2,11 +2,13 @@ import Link from "next/link";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { LoginForm } from "./login-form";
 
+export const metadata = { title: "เข้าสู่ระบบ" };
+
 export default function LoginPage() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>เข้าสู่ระบบ</CardTitle>
+        <CardTitle as="h1">เข้าสู่ระบบ</CardTitle>
       </CardHeader>
       <CardContent>
         <LoginForm />

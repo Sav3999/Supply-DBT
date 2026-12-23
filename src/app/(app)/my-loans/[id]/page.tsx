@@ -20,6 +20,8 @@ const NEXT_STEP: Record<LoanStatus, string> = {
   CANCELLED: "คำขอนี้ถูกยกเลิกแล้ว",
 };
 
+export const metadata = { title: "รายละเอียดคำขอ" };
+
 export default async function MyLoanDetailPage({
   params,
   searchParams,

@@ -12,6 +12,8 @@ import { listItems } from "@/server/inventory/items";
 import { createItemAction } from "./actions";
 import { ItemForm } from "./item-controls";
 
+export const metadata = { title: "จัดการของ" };
+
 export default async function StaffItemsPage({
   searchParams,
 }: {
@@ -80,8 +82,10 @@ export default async function StaffItemsPage({
           />
         )
       ) : (
-        <div className="overflow-x-auto">
-          <Table className="min-w-[680px]">
+        <>
+          <p className="text-xs text-muted-foreground sm:hidden">เลื่อนตารางซ้าย-ขวาเพื่อดูคอลัมน์อื่น</p>
+          <div className="overflow-x-auto">
+            <Table className="min-w-[680px]">
             <TableHeader>
               <TableRow>
                 <TableHead>ชื่อ</TableHead>
@@ -119,7 +123,8 @@ export default async function StaffItemsPage({
               ))}
             </TableBody>
           </Table>
-        </div>
+          </div>
+        </>
       )}
     </div>
   );

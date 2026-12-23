@@ -10,6 +10,8 @@ import { LoanTrendChart } from "./loan-trend-chart";
 
 export const dynamic = "force-dynamic";
 
+export const metadata = { title: "แดชบอร์ดเจ้าหน้าที่" };
+
 export default async function StaffDashboardPage() {
   await requirePageRole("STAFF");
   const today = todayBangkok();

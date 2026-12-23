@@ -8,6 +8,8 @@ import { requirePageRole } from "@/server/auth/session";
 import { listMyLoans } from "@/server/loans/request";
 import { isOverdue } from "@/server/loans/status";
 
+export const metadata = { title: "คำขอของฉัน" };
+
 export default async function MyLoansPage() {
   const user = await requirePageRole("BORROWER", "STAFF", "ADMIN");
   const loans = await listMyLoans(user);

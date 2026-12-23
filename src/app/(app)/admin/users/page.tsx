@@ -14,6 +14,8 @@ import { ActionButton, RoleSelect } from "./user-controls";
 
 const STATUS_LABEL = { PENDING: "รอยืนยัน", ACTIVE: "ใช้งาน", SUSPENDED: "ถูกระงับ" } as const;
 
+export const metadata = { title: "จัดการผู้ใช้" };
+
 export default async function AdminUsersPage({
   searchParams,
 }: {
@@ -26,14 +28,14 @@ export default async function AdminUsersPage({
 
   const tabClass = (active: boolean) =>
     cn(
-      "rounded-md px-3 py-2 text-sm whitespace-nowrap transition-colors",
+      "inline-flex min-h-10 items-center rounded-md px-3 py-2 text-sm whitespace-nowrap transition-colors md:min-h-0",
       active ? "bg-primary text-primary-foreground" : "hover:bg-muted",
     );
 
   return (
     <div className="space-y-4">
       <h1 className="text-xl font-semibold">จัดการผู้ใช้</h1>
-      <div className="flex gap-1 overflow-x-auto pb-1">
+      <div className="flex flex-wrap gap-1">
         <Link
           href="/admin/users?tab=pending"
           aria-current={tab === "pending" ? "page" : undefined}
@@ -82,8 +84,10 @@ export default async function AdminUsersPage({
           />
         )
       ) : (
-        <div className="overflow-x-auto">
-          <Table className="min-w-[820px]">
+        <>
+          <p className="text-xs text-muted-foreground sm:hidden">เลื่อนตารางซ้าย-ขวาเพื่อดูคอลัมน์อื่น</p>
+          <div className="overflow-x-auto">
+            <Table className="min-w-[820px]">
             <TableHeader>
               <TableRow>
                 <TableHead>ชื่อ</TableHead>
@@ -148,7 +152,8 @@ export default async function AdminUsersPage({
               ))}
             </TableBody>
           </Table>
-        </div>
+          </div>
+        </>
       )}
     </div>
   );

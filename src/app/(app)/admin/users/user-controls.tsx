@@ -28,7 +28,11 @@ export function ActionButton({
       <Button type="submit" size="sm" variant={variant} disabled={pending}>
         {label}
       </Button>
-      {state && !state.ok && <p className="text-xs text-destructive">{state.error}</p>}
+      {state && !state.ok && (
+        <p role="alert" className="text-xs text-destructive">
+          {state.error}
+        </p>
+      )}
     </form>
   );
 }
@@ -60,7 +64,11 @@ export function RoleSelect({
           </option>
         ))}
       </select>
-      {state && !state.ok && <p className="text-xs text-destructive">{state.error}</p>}
+      {state && !state.ok && (
+        <p role="alert" className="text-xs text-destructive">
+          {state.error}
+        </p>
+      )}
     </form>
   );
 }

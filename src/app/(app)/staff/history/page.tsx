@@ -16,6 +16,8 @@ export const dynamic = "force-dynamic";
 const selectClass =
   "h-10 w-full rounded-md border border-input bg-transparent px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
+export const metadata = { title: "ประวัติการยืม" };
+
 export default async function StaffHistoryPage({
   searchParams,
 }: {
@@ -101,7 +103,9 @@ export default async function StaffHistoryPage({
           }
         />
       ) : (
-        <Table className="min-w-[760px]">
+        <>
+          <p className="text-xs text-muted-foreground sm:hidden">เลื่อนตารางซ้าย-ขวาเพื่อดูคอลัมน์อื่น</p>
+          <Table className="min-w-[760px]">
           <TableHeader>
             <TableRow>
               <TableHead>ผู้ยืม</TableHead>
@@ -127,6 +131,7 @@ export default async function StaffHistoryPage({
             ))}
           </TableBody>
         </Table>
+        </>
       )}
     </div>
   );

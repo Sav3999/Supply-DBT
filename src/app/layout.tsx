@@ -23,7 +23,7 @@ const code = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "ระบบคลังวัสดุ แผนกเทคโนโลยีธุรกิจดิจิทัล",
+  title: { default: "ระบบคลังวัสดุ แผนกเทคโนโลยีธุรกิจดิจิทัล", template: "%s · ระบบคลังวัสดุ" },
   description: "ระบบยืม-คืนวัสดุและอุปกรณ์ แผนกเทคโนโลยีธุรกิจดิจิทัล (DBT)",
 };
 

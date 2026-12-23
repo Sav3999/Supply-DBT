@@ -15,6 +15,8 @@ import { listCategories } from "@/server/inventory/categories";
 import { listItems } from "@/server/inventory/items";
 import { availableQuantity } from "@/server/loans/availability";
 
+export const metadata = { title: "รายการของ" };
+
 export default async function ItemsPage({
   searchParams,
 }: {

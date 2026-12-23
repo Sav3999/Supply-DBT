@@ -6,6 +6,8 @@ import { requirePageRole } from "@/server/auth/session";
 import { getLineClient } from "@/server/line/client";
 import { LineSection, PasswordForm, ProfileForm } from "./profile-forms";
 
+export const metadata = { title: "โปรไฟล์" };
+
 export default async function ProfilePage() {
   const session = await requirePageRole("BORROWER", "STAFF", "ADMIN");
   const user = await prisma.user.findUniqueOrThrow({ where: { id: session.id } });
