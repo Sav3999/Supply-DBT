@@ -17,9 +17,9 @@ export default async function ProfilePage() {
   const qrDataUrl = lineEnabled && addFriendUrl ? await QRCode.toDataURL(addFriendUrl, { margin: 1 }) : null;
 
   return (
-    <div className="space-y-4">
+    <div className="mx-auto max-w-lg space-y-4">
       <h1 className="text-xl font-semibold">โปรไฟล์</h1>
-      <div className="max-w-lg space-y-4">
+      <div className="space-y-4">
         <Card>
           <CardHeader>
             <CardTitle>ข้อมูลส่วนตัว</CardTitle>
