@@ -89,7 +89,7 @@ export function LoanStatusChart({ data }: { data: LoanStatusCounts }) {
             x="80"
             y="97"
             textAnchor="middle"
-            className="fill-muted-foreground text-[11px]"
+            className="fill-muted-foreground text-xs"
           >
             {centerLabel}
           </text>

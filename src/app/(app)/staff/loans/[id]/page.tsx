@@ -24,6 +24,8 @@ const STAFF_NEXT_STEP: Record<LoanStatus, string> = {
 
 const dateTime = new Intl.DateTimeFormat("th-TH", { timeZone: "Asia/Bangkok", dateStyle: "medium", timeStyle: "short" });
 
+export const metadata = { title: "รายละเอียดคำขอ" };
+
 export default async function StaffLoanDetailPage({ params }: { params: Promise<{ id: string }> }) {
   await requirePageRole("STAFF");
   const id = parseId((await params).id);

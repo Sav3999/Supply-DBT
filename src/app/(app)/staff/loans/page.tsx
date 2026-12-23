@@ -20,6 +20,8 @@ const TABS = [
 ] as const;
 type TabKey = (typeof TABS)[number]["key"];
 
+export const metadata = { title: "คำขอยืม" };
+
 export default async function StaffLoansPage({
   searchParams,
 }: {
@@ -38,14 +40,14 @@ export default async function StaffLoansPage({
   return (
     <div className="space-y-4">
       <h1 className="text-xl font-semibold">คำขอยืม</h1>
-      <nav className="flex gap-1 overflow-x-auto pb-1">
+      <nav aria-label="สถานะคำขอ" className="flex flex-wrap gap-1">
         {TABS.map((t) => (
           <Link
             key={t.key}
             href={href(t.key)}
             aria-current={tab === t.key ? "page" : undefined}
             className={cn(
-              "rounded-md px-3 py-2 text-sm whitespace-nowrap transition-colors",
+              "inline-flex min-h-10 items-center rounded-md px-3 py-2 text-sm whitespace-nowrap transition-colors md:min-h-0",
               tab === t.key ? "bg-primary text-primary-foreground" : "hover:bg-muted",
             )}
           >

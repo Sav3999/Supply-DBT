@@ -18,7 +18,11 @@ export function CancelButton({ loanId }: { loanId: number }) {
       <Button type="submit" variant="destructive" disabled={pending}>
         ยกเลิกคำขอ
       </Button>
-      {state && !state.ok && <p className="text-sm text-destructive">{state.error}</p>}
+      {state && !state.ok && (
+        <p role="alert" className="text-sm text-destructive">
+          {state.error}
+        </p>
+      )}
     </form>
   );
 }

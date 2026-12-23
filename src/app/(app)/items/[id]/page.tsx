@@ -11,6 +11,8 @@ import { getItem } from "@/server/inventory/items";
 import { availableQuantity } from "@/server/loans/availability";
 import { AddToCart } from "./add-to-cart";
 
+export const metadata = { title: "รายละเอียดของ" };
+
 export default async function ItemDetailPage({ params }: { params: Promise<{ id: string }> }) {
   await requirePageRole("BORROWER", "STAFF", "ADMIN");
   const id = parseId((await params).id);

@@ -6,6 +6,8 @@ import { listCategories } from "@/server/inventory/categories";
 import { createCategoryAction, deleteCategoryAction, renameCategoryAction } from "./actions";
 import { AddCategoryForm, DeleteForm, RenameForm } from "./category-controls";
 
+export const metadata = { title: "จัดการหมวดหมู่" };
+
 export default async function AdminCategoriesPage() {
   await requirePageRole("ADMIN");
   const categories = await listCategories();
@@ -20,8 +22,10 @@ export default async function AdminCategoriesPage() {
           description="เพิ่มหมวดหมู่แรกได้จากช่องด้านบน"
         />
       ) : (
-        <div className="overflow-x-auto">
-          <Table className="min-w-[560px]">
+        <>
+          <p className="text-xs text-muted-foreground sm:hidden">เลื่อนตารางซ้าย-ขวาเพื่อดูคอลัมน์อื่น</p>
+          <div className="overflow-x-auto">
+            <Table className="min-w-[560px]">
             <TableHeader>
               <TableRow>
                 <TableHead>ชื่อหมวดหมู่</TableHead>
@@ -43,7 +47,8 @@ export default async function AdminCategoriesPage() {
               ))}
             </TableBody>
           </Table>
-        </div>
+          </div>
+        </>
       )}
     </div>
   );

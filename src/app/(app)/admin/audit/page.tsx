@@ -17,6 +17,8 @@ const timeFmt = new Intl.DateTimeFormat("th-TH", {
 const selectClass =
   "h-10 w-full rounded-md border border-input bg-transparent px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring sm:max-w-xs";
 
+export const metadata = { title: "บันทึกการใช้งาน" };
+
 export default async function AdminAuditPage({ searchParams }: { searchParams: Promise<{ action?: string }> }) {
   await requirePageRole("ADMIN");
   const action = (await searchParams).action?.trim() || undefined;
@@ -48,7 +50,9 @@ export default async function AdminAuditPage({ searchParams }: { searchParams: P
           description="ลองเลือกการกระทำอื่น หรือดูทั้งหมด"
         />
       ) : (
-        <Table className="min-w-[620px]">
+        <>
+          <p className="text-xs text-muted-foreground sm:hidden">เลื่อนตารางซ้าย-ขวาเพื่อดูคอลัมน์อื่น</p>
+          <Table className="min-w-[620px]">
           <TableHeader>
             <TableRow>
               <TableHead>เวลา</TableHead>
@@ -70,6 +74,7 @@ export default async function AdminAuditPage({ searchParams }: { searchParams: P
             ))}
           </TableBody>
         </Table>
+        </>
       )}
     </div>
   );

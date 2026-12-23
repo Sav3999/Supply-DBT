@@ -9,6 +9,8 @@ import { markAllReadAction } from "./actions";
 
 const fmt = new Intl.DateTimeFormat("th-TH", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Bangkok" });
 
+export const metadata = { title: "การแจ้งเตือน" };
+
 export default async function NotificationsPage() {
   const user = await requirePageRole("BORROWER", "STAFF", "ADMIN");
   const items = await listNotifications(user.id);

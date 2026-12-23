@@ -2,6 +2,8 @@ import { addDays, formatDateOnly, todayBangkok } from "@/lib/dates";
 import { requirePageRole } from "@/server/auth/session";
 import { CartForm } from "./cart-form";
 
+export const metadata = { title: "ตะกร้า" };
+
 export default async function CartPage() {
   await requirePageRole("BORROWER", "STAFF", "ADMIN");
   const today = todayBangkok();

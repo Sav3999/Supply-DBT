@@ -20,6 +20,8 @@ import {
 } from "../actions";
 import { ActiveForm, AddAssetForm, AssetStatusSelect, DeleteAssetForm, DeleteItemForm, ImageForm, ItemForm } from "../item-controls";
 
+export const metadata = { title: "แก้ไขของ" };
+
 export default async function StaffItemPage({ params }: { params: Promise<{ id: string }> }) {
   await requirePageRole("STAFF");
   const id = parseId((await params).id);

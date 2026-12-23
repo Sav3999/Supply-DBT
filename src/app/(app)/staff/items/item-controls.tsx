@@ -21,7 +21,11 @@ export const STATUS_LABEL = {
 } as const;
 
 function Err({ state }: { state: ActionState }) {
-  return state && !state.ok ? <p className="text-xs text-destructive">{state.error}</p> : null;
+  return state && !state.ok ? (
+    <p role="alert" className="text-xs text-destructive">
+      {state.error}
+    </p>
+  ) : null;
 }
 
 const selectClass = "h-10 w-full rounded-lg border border-input bg-background px-2 text-base md:text-sm";
@@ -120,7 +124,11 @@ export function ItemForm({
         <Input id="maxLoanDays" name="maxLoanDays" inputMode="numeric" autoComplete="off" required defaultValue={item?.maxLoanDays ?? 7} />
       </div>
       <Err state={state} />
-      {state?.ok && <p className="text-xs text-status-returned">บันทึกแล้ว</p>}
+      {state?.ok && (
+        <p role="status" className="text-xs text-status-returned">
+          บันทึกแล้ว
+        </p>
+      )}
       {!item && (
         <p className="text-xs text-muted-foreground">
           {kind === "SERIALIZED" ? "เพิ่มเลขครุภัณฑ์ได้ในหน้าถัดไปหลังกดเพิ่มของ" : "แก้ไขข้อมูลและเปลี่ยนรูปได้ภายหลังในหน้าของชิ้นนี้"}
@@ -157,9 +165,18 @@ function NewItemImage() {
     <div className="space-y-1">
       <span className="text-sm font-medium">รูปภาพ (ไม่บังคับ)</span>
       <div className="flex items-center gap-3">
+        <input
+          id="new-item-image"
+          name="image"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          aria-label="รูปภาพ"
+          onChange={onPick}
+          className="peer sr-only"
+        />
         <label
           htmlFor="new-item-image"
-          className="relative grid aspect-[4/3] w-28 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-lg border border-dashed bg-brand-surface text-xs text-muted-foreground hover:border-primary/50"
+          className="relative grid aspect-[4/3] w-28 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-lg border border-dashed bg-brand-surface text-xs text-muted-foreground hover:border-primary/50 peer-focus-visible:border-ring peer-focus-visible:ring-3 peer-focus-visible:ring-ring/50"
         >
           {preview ? (
             // eslint-disable-next-line @next/next/no-img-element
@@ -171,14 +188,14 @@ function NewItemImage() {
         <div className="flex flex-col items-start gap-1">
           <label
             htmlFor="new-item-image"
-            className="inline-flex h-9 cursor-pointer items-center rounded-lg border border-border bg-background px-3 text-sm font-medium transition-colors hover:bg-muted"
+            className="inline-flex h-9 cursor-pointer items-center rounded-lg border border-border bg-background px-3 text-sm font-medium transition-colors hover:bg-muted peer-focus-visible:border-ring peer-focus-visible:ring-3 peer-focus-visible:ring-ring/50"
           >
             {preview ? "เปลี่ยนรูป" : "เลือกรูป"}
           </label>
           {preview && (
             <button
               type="button"
-              className="text-xs text-destructive hover:underline"
+              className="rounded px-1 text-xs text-destructive hover:underline"
               onClick={() => {
                 const input = document.getElementById("new-item-image") as HTMLInputElement | null;
                 if (input) input.value = "";
@@ -191,16 +208,11 @@ function NewItemImage() {
           <p className="text-xs text-muted-foreground">jpg, png, webp · รูปจากมือถือจะถูกย่อให้อัตโนมัติ</p>
         </div>
       </div>
-      <input
-        id="new-item-image"
-        name="image"
-        type="file"
-        accept="image/jpeg,image/png,image/webp"
-        aria-label="รูปภาพ"
-        onChange={onPick}
-        className="sr-only"
-      />
-      {error && <p className="text-xs text-destructive">{error}</p>}
+      {error && (
+        <p role="alert" className="text-xs text-destructive">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
@@ -256,12 +268,12 @@ export function ImageForm({
           aria-label="รูปภาพ"
           onChange={onPick}
           disabled={busy}
-          className="sr-only"
+          className="peer sr-only"
         />
         <label
           htmlFor={inputId}
           aria-disabled={busy}
-          className="inline-flex h-9 cursor-pointer items-center rounded-lg border border-border bg-background px-3 text-sm font-medium transition-colors hover:bg-muted aria-disabled:pointer-events-none aria-disabled:opacity-50"
+          className="inline-flex h-9 cursor-pointer items-center rounded-lg border border-border bg-background px-3 text-sm font-medium transition-colors hover:bg-muted peer-focus-visible:border-ring peer-focus-visible:ring-3 peer-focus-visible:ring-ring/50 aria-disabled:pointer-events-none aria-disabled:opacity-50"
         >
           {busy ? "กำลังอัปโหลด..." : hasImage ? "เปลี่ยนรูป" : "เลือกรูป"}
         </label>
@@ -274,10 +286,18 @@ export function ImageForm({
           </form>
         )}
       </div>
-      {localError && <p className="text-xs text-destructive">{localError}</p>}
+      {localError && (
+        <p role="alert" className="text-xs text-destructive">
+          {localError}
+        </p>
+      )}
       <Err state={state} />
       <Err state={remove.state} />
-      {state?.ok && !busy && hasImage && <p className="text-xs text-status-returned">อัปโหลดรูปแล้ว</p>}
+      {state?.ok && !busy && hasImage && (
+        <p role="status" className="text-xs text-status-returned">
+          อัปโหลดรูปแล้ว
+        </p>
+      )}
     </div>
   );
 }

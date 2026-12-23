@@ -15,7 +15,7 @@ export function RegisterForm() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>สมัครเรียบร้อย รอแอดมินยืนยัน</CardTitle>
+          <CardTitle as="h1">สมัครเรียบร้อย รอแอดมินยืนยัน</CardTitle>
         </CardHeader>
         <CardContent>
           <Link href="/login" className="text-primary underline underline-offset-4">
@@ -29,7 +29,7 @@ export function RegisterForm() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>สมัครใช้งาน</CardTitle>
+        <CardTitle as="h1">สมัครใช้งาน</CardTitle>
       </CardHeader>
       <CardContent>
         <form {...form} className="flex flex-col gap-4">

@@ -8,7 +8,11 @@ import type { ActionState } from "./actions";
 type Action = (prev: ActionState, fd: FormData) => Promise<ActionState>;
 
 function Err({ state }: { state: ActionState }) {
-  return state && !state.ok ? <p className="text-xs text-destructive">{state.error}</p> : null;
+  return state && !state.ok ? (
+    <p role="alert" className="text-xs text-destructive">
+      {state.error}
+    </p>
+  ) : null;
 }
 
 export function AddCategoryForm({ action }: { action: Action }) {
@@ -22,7 +26,11 @@ export function AddCategoryForm({ action }: { action: Action }) {
         </Button>
       </div>
       <Err state={state} />
-      {state?.ok && <p className="text-xs text-status-returned">เพิ่มหมวดหมู่แล้ว</p>}
+      {state?.ok && (
+        <p role="status" className="text-xs text-status-returned">
+          เพิ่มหมวดหมู่แล้ว
+        </p>
+      )}
     </form>
   );
 }
@@ -39,7 +47,11 @@ export function RenameForm({ action, id, name }: { action: Action; id: number; n
         </Button>
       </div>
       <Err state={state} />
-      {state?.ok && <p className="text-xs text-status-returned">บันทึกแล้ว</p>}
+      {state?.ok && (
+        <p role="status" className="text-xs text-status-returned">
+          บันทึกแล้ว
+        </p>
+      )}
     </form>
   );
 }
