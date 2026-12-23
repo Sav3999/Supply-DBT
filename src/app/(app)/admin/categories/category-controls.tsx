@@ -17,7 +17,7 @@ export function AddCategoryForm({ action }: { action: Action }) {
     <form {...form} className="space-y-1">
       <div className="flex gap-2">
         <Input name="name" required placeholder="ชื่อหมวดหมู่ใหม่" aria-label="ชื่อหมวดหมู่ใหม่" />
-        <Button type="submit" disabled={pending}>
+        <Button type="submit" disabled={pending} className="h-10">
           เพิ่ม
         </Button>
       </div>
@@ -33,8 +33,8 @@ export function RenameForm({ action, id, name }: { action: Action; id: number; n
     <form {...form} className="space-y-1">
       <input type="hidden" name="id" value={id} />
       <div className="flex gap-2">
-        <Input name="name" defaultValue={name} required aria-label="ชื่อหมวดหมู่" className="h-8 min-w-36" />
-        <Button type="submit" size="sm" variant="outline" disabled={pending}>
+        <Input name="name" defaultValue={name} required aria-label="ชื่อหมวดหมู่" className="h-9 min-w-36" />
+        <Button type="submit" variant="outline" disabled={pending}>
           บันทึก
         </Button>
       </div>

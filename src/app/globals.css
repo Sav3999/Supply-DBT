@@ -194,6 +194,16 @@
   th {
     font-variant-numeric: tabular-nums;
   }
+  /* Links and selects get the same clear blue focus ring as buttons and inputs. */
+  a:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  select:not([class*="outline-none"]):focus-visible,
+  textarea:not([class*="outline-none"]):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 1px;
+  }
 }
 
 /* ---------- dashboard chart motion (skipped when reduced motion is requested) ---------- */

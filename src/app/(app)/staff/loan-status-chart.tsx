@@ -89,7 +89,7 @@ export function LoanStatusChart({ data }: { data: LoanStatusCounts }) {
             x="80"
             y="97"
             textAnchor="middle"
-            className="fill-muted-foreground text-[10px]"
+            className="fill-muted-foreground text-[11px]"
           >
             {centerLabel}
           </text>
@@ -106,7 +106,7 @@ export function LoanStatusChart({ data }: { data: LoanStatusCounts }) {
                 <button
                   type="button"
                   className={cn(
-                    "flex w-full items-center justify-between gap-2 rounded-lg px-1.5 py-1 text-left text-sm outline-none transition-[background-color,opacity] duration-200 focus-visible:ring-2 focus-visible:ring-ring",
+                    "flex w-full items-center justify-between gap-2 rounded-lg px-1.5 py-1.5 text-left text-sm outline-none transition-[background-color,opacity] duration-200 focus-visible:ring-2 focus-visible:ring-ring",
                     active ? "bg-muted" : "hover:bg-muted/60",
                     count === 0 && !active && "opacity-50",
                     dimmed && "opacity-55",

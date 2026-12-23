@@ -1,3 +1,5 @@
+import { FolderOpen } from "lucide-react";
+import { EmptyState } from "@/components/empty-state";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { requirePageRole } from "@/server/auth/session";
 import { listCategories } from "@/server/inventory/categories";
@@ -12,10 +14,14 @@ export default async function AdminCategoriesPage() {
       <h1 className="text-xl font-semibold">จัดการหมวดหมู่</h1>
       <AddCategoryForm action={createCategoryAction} />
       {categories.length === 0 ? (
-        <p className="text-sm text-muted-foreground">ยังไม่มีหมวดหมู่</p>
+        <EmptyState
+          icon={FolderOpen}
+          title="ยังไม่มีหมวดหมู่"
+          description="เพิ่มหมวดหมู่แรกได้จากช่องด้านบน"
+        />
       ) : (
         <div className="overflow-x-auto">
-          <Table>
+          <Table className="min-w-[560px]">
             <TableHeader>
               <TableRow>
                 <TableHead>ชื่อหมวดหมู่</TableHead>

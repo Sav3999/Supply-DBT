@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { SearchX } from "lucide-react";
 import type { LoanStatus } from "@prisma/client";
+import { EmptyState } from "@/components/empty-state";
 import { LoanStatusBadge } from "@/components/loan-status-badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { formatThaiDate, todayBangkok } from "@/lib/dates";
 import { cn } from "@/lib/utils";
@@ -41,8 +43,9 @@ export default async function StaffLoansPage({
           <Link
             key={t.key}
             href={href(t.key)}
+            aria-current={tab === t.key ? "page" : undefined}
             className={cn(
-              "rounded-md px-3 py-1.5 text-sm whitespace-nowrap",
+              "rounded-md px-3 py-2 text-sm whitespace-nowrap transition-colors",
               tab === t.key ? "bg-primary text-primary-foreground" : "hover:bg-muted",
             )}
           >
@@ -52,19 +55,37 @@ export default async function StaffLoansPage({
       </nav>
       <form className="flex gap-2">
         <input type="hidden" name="status" value={tab} />
-        <Input name="q" defaultValue={q ?? ""} placeholder="ค้นหาชื่อผู้ยืม" />
+        <Input name="q" defaultValue={q ?? ""} placeholder="ค้นหาชื่อผู้ยืม" aria-label="ค้นหาชื่อผู้ยืม" />
         <Button type="submit" size="lg">
           ค้นหา
         </Button>
       </form>
 
       {loans.length === 0 ? (
-        <p className="text-sm text-muted-foreground">ไม่มีรายการ</p>
+        <EmptyState
+          icon={SearchX}
+          title={q ? "ไม่พบคำขอที่ค้นหา" : "ไม่มีคำขอในสถานะนี้"}
+          description={q ? "ลองใช้ชื่อผู้ยืมอื่น หรือล้างคำค้นหา" : "ลองเลือกแท็บอื่นเพื่อดูคำขอทั้งหมด"}
+          action={
+            q ? (
+              <Link href={href(tab)} className={buttonVariants({ variant: "outline" })}>
+                ล้างคำค้นหา
+              </Link>
+            ) : tab !== "ALL" ? (
+              <Link href={href("ALL")} className={buttonVariants({ variant: "outline" })}>
+                ดูคำขอทั้งหมด
+              </Link>
+            ) : undefined
+          }
+        />
       ) : (
         <ul className="space-y-2">
           {loans.map((l) => (
             <li key={l.id}>
-              <Link href={`/staff/loans/${l.id}`} className="block space-y-1 rounded-lg border p-3 hover:bg-muted">
+              <Link
+                href={`/staff/loans/${l.id}`}
+                className="block space-y-1 rounded-lg border p-3 transition-colors hover:border-primary/40 hover:bg-brand-surface"
+              >
                 <div className="flex items-center justify-between gap-2">
                   <span>
                     <span className="font-medium">{l.borrower.name}</span>

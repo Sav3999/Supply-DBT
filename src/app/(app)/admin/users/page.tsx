@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { Users } from "lucide-react";
+import { EmptyState } from "@/components/empty-state";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
@@ -23,16 +25,27 @@ export default async function AdminUsersPage({
   const users = await listUsers(actor, tab === "pending" ? { status: "PENDING" } : { q });
 
   const tabClass = (active: boolean) =>
-    cn("rounded-md px-3 py-1.5 text-sm", active ? "bg-primary text-primary-foreground" : "hover:bg-muted");
+    cn(
+      "rounded-md px-3 py-2 text-sm whitespace-nowrap transition-colors",
+      active ? "bg-primary text-primary-foreground" : "hover:bg-muted",
+    );
 
   return (
     <div className="space-y-4">
       <h1 className="text-xl font-semibold">จัดการผู้ใช้</h1>
-      <div className="flex gap-1">
-        <Link href="/admin/users?tab=pending" className={tabClass(tab === "pending")}>
+      <div className="flex gap-1 overflow-x-auto pb-1">
+        <Link
+          href="/admin/users?tab=pending"
+          aria-current={tab === "pending" ? "page" : undefined}
+          className={tabClass(tab === "pending")}
+        >
           รอยืนยัน
         </Link>
-        <Link href="/admin/users?tab=all" className={tabClass(tab === "all")}>
+        <Link
+          href="/admin/users?tab=all"
+          aria-current={tab === "all" ? "page" : undefined}
+          className={tabClass(tab === "all")}
+        >
           ผู้ใช้ทั้งหมด
         </Link>
       </div>
@@ -40,18 +53,37 @@ export default async function AdminUsersPage({
       {tab === "all" && (
         <form className="flex gap-2">
           <input type="hidden" name="tab" value="all" />
-          <Input name="q" defaultValue={q ?? ""} placeholder="ค้นหาชื่อ อีเมล หรือแผนก" />
-          <Button type="submit">ค้นหา</Button>
+          <Input name="q" defaultValue={q ?? ""} placeholder="ค้นหาชื่อ อีเมล หรือชั้นปี" aria-label="ค้นหาชื่อ อีเมล หรือชั้นปี" />
+          <Button type="submit" className="h-10">
+            ค้นหา
+          </Button>
         </form>
       )}
 
       {users.length === 0 ? (
-        <p className="text-sm text-muted-foreground">
-          {tab === "pending" ? "ไม่มีผู้ใช้รอยืนยัน" : "ไม่พบผู้ใช้"}
-        </p>
+        tab === "pending" ? (
+          <EmptyState
+            icon={Users}
+            title="ไม่มีผู้ใช้รอยืนยัน"
+            description="เมื่อมีผู้สมัครใหม่ ระบบจะแสดงรายชื่อให้ยืนยันที่นี่"
+          />
+        ) : (
+          <EmptyState
+            icon={Users}
+            title="ไม่พบผู้ใช้"
+            description="ลองค้นด้วยชื่อ อีเมล หรือชั้นปีอื่น"
+            action={
+              q ? (
+                <Link href="/admin/users?tab=all" className={buttonVariants({ variant: "outline" })}>
+                  ล้างคำค้นหา
+                </Link>
+              ) : undefined
+            }
+          />
+        )
       ) : (
         <div className="overflow-x-auto">
-          <Table>
+          <Table className="min-w-[820px]">
             <TableHeader>
               <TableRow>
                 <TableHead>ชื่อ</TableHead>

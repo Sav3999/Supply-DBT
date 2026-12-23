@@ -42,9 +42,14 @@ export function QuantityInput({
   }
 
   const btn =
-    "grid size-9 shrink-0 place-items-center text-muted-foreground hover:bg-muted hover:text-foreground disabled:pointer-events-none disabled:opacity-40";
+    "grid size-9 shrink-0 place-items-center text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:bg-muted focus-visible:text-foreground disabled:pointer-events-none disabled:opacity-40";
   return (
-    <div className={cn("inline-flex h-9 items-stretch overflow-hidden rounded-lg border border-input bg-background", className)}>
+    <div
+      className={cn(
+        "inline-flex h-9 items-stretch overflow-hidden rounded-lg border border-input bg-background transition-[border-color,box-shadow] focus-within:border-ring focus-within:ring-3 focus-within:ring-ring/50",
+        className,
+      )}
+    >
       <button type="button" className={btn} aria-label="ลดลง 1" disabled={value <= min} onClick={() => onChange(clamp(value - 1))}>
         <Minus className="size-4" aria-hidden />
       </button>

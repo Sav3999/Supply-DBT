@@ -29,11 +29,14 @@ export default async function StaffItemPage({ params }: { params: Promise<{ id: 
 
   return (
     <div className="space-y-6">
-      <Link href="/staff/items" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+      <Link
+        href="/staff/items"
+        className="-ml-1 inline-flex min-h-8 items-center gap-1 rounded-md px-1 text-sm text-muted-foreground hover:text-foreground"
+      >
         <ChevronLeft aria-hidden className="size-4" />
         กลับไปรายการของ
       </Link>
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-xl font-semibold">{item.name}</h1>
         <div className="flex items-center gap-2">
           <Badge variant={item.active ? "default" : "secondary"}>{item.active ? "เปิดใช้งาน" : "ปิดใช้งาน"}</Badge>
@@ -61,7 +64,7 @@ export default async function StaffItemPage({ params }: { params: Promise<{ id: 
             <p className="text-sm text-muted-foreground">ยังไม่มีเลขครุภัณฑ์</p>
           ) : (
             <div className="overflow-x-auto">
-              <Table>
+              <Table className="min-w-[420px]">
                 <TableHeader>
                   <TableRow>
                     <TableHead>เลขครุภัณฑ์</TableHead>

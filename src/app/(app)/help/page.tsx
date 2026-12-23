@@ -37,7 +37,7 @@ const STAFF: Section = {
 const ADMIN: Section = {
   id: "admin",
   title: "สำหรับแอดมิน",
-  who: "ผู้ดูแลระบบ",
+  who: "ผู้ดูแลหมวดหมู่และบัญชีผู้ใช้",
   steps: [
     { text: "ยืนยันผู้สมัครใหม่ที่ “ผู้ใช้” → แท็บ “รอยืนยัน” (จะได้แจ้งเตือนเมื่อมีคนสมัคร)", href: "/admin/users", link: "ผู้ใช้" },
     { text: "ตั้งเจ้าหน้าที่: แท็บ “ผู้ใช้ทั้งหมด” → เปลี่ยนบทบาทเป็น “เจ้าหน้าที่” · ระงับบัญชีที่ไม่ใช้แล้วได้ที่หน้าเดียวกัน" },
@@ -63,7 +63,11 @@ export default async function HelpPage() {
       {sections.length > 1 && (
         <nav aria-label="หัวข้อ" className="flex flex-wrap gap-2 text-sm">
           {sections.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="rounded-md border px-3 py-1 hover:bg-muted">
+            <a
+              key={s.id}
+              href={`#${s.id}`}
+              className="inline-flex min-h-8 items-center rounded-md border px-3 py-1.5 transition-colors hover:border-primary/40 hover:bg-muted"
+            >
               {s.title}
             </a>
           ))}

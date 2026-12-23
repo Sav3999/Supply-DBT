@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState, useTransition } from "react";
+import { ShoppingCart } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { clearCart, readCart, writeCart, type CartLine } from "@/components/cart-store";
-import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/empty-state";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { QuantityInput } from "@/components/quantity-input";
 import { diffDaysInclusive, formatThaiDateLong, parseDateOnly } from "@/lib/dates";
 import { Input } from "@/components/ui/input";
@@ -63,13 +65,21 @@ export function CartForm({ today, tomorrow }: { today: string; tomorrow: string 
   if (lines.length === 0) {
     return (
       <div className="space-y-2">
-        {error && <p className="text-sm text-destructive">{error}</p>}
-        <p className="text-sm text-muted-foreground">
-          ตะกร้าว่าง{" "}
-          <Link href="/items" className="underline">
-            เลือกของที่ต้องการยืม
-          </Link>
-        </p>
+        {error && (
+          <p role="alert" className="text-sm text-destructive">
+            {error}
+          </p>
+        )}
+        <EmptyState
+          icon={ShoppingCart}
+          title="ตะกร้ายังว่าง"
+          description="เลือกของที่ต้องการยืมจากรายการของ แล้วเพิ่มลงตะกร้า จากนั้นกลับมาส่งคำขอได้ที่นี่"
+          action={
+            <Link href="/items" className={buttonVariants()}>
+              เลือกของที่ต้องการยืม
+            </Link>
+          }
+        />
       </div>
     );
   }

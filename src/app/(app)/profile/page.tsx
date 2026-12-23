@@ -15,35 +15,37 @@ export default async function ProfilePage() {
   const qrDataUrl = lineEnabled && addFriendUrl ? await QRCode.toDataURL(addFriendUrl, { margin: 1 }) : null;
 
   return (
-    <div className="mx-auto max-w-lg space-y-4">
+    <div className="space-y-4">
       <h1 className="text-xl font-semibold">โปรไฟล์</h1>
-      <Card>
-        <CardHeader>
-          <CardTitle>ข้อมูลส่วนตัว</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          <p className="text-sm text-muted-foreground">{user.email}</p>
-          <ProfileForm user={{ name: user.name, department: user.department, phone: user.phone }} />
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader>
-          <CardTitle>เปลี่ยนรหัสผ่าน</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <PasswordForm />
-        </CardContent>
-      </Card>
-      {lineEnabled && (
+      <div className="max-w-lg space-y-4">
         <Card>
           <CardHeader>
-            <CardTitle>LINE</CardTitle>
+            <CardTitle>ข้อมูลส่วนตัว</CardTitle>
           </CardHeader>
-          <CardContent>
-            <LineSection linked={!!user.lineUserId} qrDataUrl={qrDataUrl} addFriendUrl={addFriendUrl} />
+          <CardContent className="space-y-3">
+            <p className="text-sm text-muted-foreground">{user.email}</p>
+            <ProfileForm user={{ name: user.name, department: user.department, phone: user.phone }} />
           </CardContent>
         </Card>
-      )}
+        <Card>
+          <CardHeader>
+            <CardTitle>เปลี่ยนรหัสผ่าน</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <PasswordForm />
+          </CardContent>
+        </Card>
+        {lineEnabled && (
+          <Card>
+            <CardHeader>
+              <CardTitle>LINE</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <LineSection linked={!!user.lineUserId} qrDataUrl={qrDataUrl} addFriendUrl={addFriendUrl} />
+            </CardContent>
+          </Card>
+        )}
+      </div>
     </div>
   );
 }
